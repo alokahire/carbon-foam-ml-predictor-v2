@@ -322,6 +322,9 @@ def predict():
 
     input_df = pd.DataFrame([input_dict])
 
+    # 🔥 FIX
+    input_df = input_df.reindex(columns=feature_columns, fill_value=0)
+
     rf_val = rf.predict(input_df)[0]
     xgb_val = xgb.predict(input_df)[0]
 
