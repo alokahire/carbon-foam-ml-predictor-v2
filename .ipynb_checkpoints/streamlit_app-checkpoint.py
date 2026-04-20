@@ -427,6 +427,9 @@ X = df.drop(columns=[
 
 X = pd.get_dummies(X, columns=["Precursor_Category"], drop_first=True)
 
+# 🔥 CRITICAL FIX
+X = X.reindex(columns=feature_columns, fill_value=0)
+
 # -------------------------------
 # TRAIN TEST SPLIT (UNCHANGED)
 # -------------------------------
